@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Error LLC — Electronics Repair, Chicago</title>
+  <meta name="description" content="Board-level electronics repair for game consoles, handhelds, laptops, and retro gear. Pickup and delivery across Chicagoland. No storefront, no hassle." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav-bar">
+    <div class="nav-inner">
+      <a href="#" class="logo"><img src="logo.jpg" alt="User Error Electronic Repair LLC" /></a>
+      <nav class="nav-links" aria-label="Site navigation">
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#schedule" class="nav-cta">Book pickup</a>
+      </nav>
+      <button class="nav-hamburger" aria-label="Open menu" onclick="toggleMenu()">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+    <div class="nav-mobile" id="nav-mobile">
+      <a href="#services" onclick="toggleMenu()">Services &amp; pricing</a>
+      <a href="#how-it-works" onclick="toggleMenu()">How it works</a>
+      <a href="#schedule" onclick="toggleMenu()">Book pickup</a>
+      <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Chicago electronics repair</p>
+      <h1 class="hero-headline">
+        Your gear is<br>
+        <em class="hero-broken">broken.</em><br>
+        <span class="hero-fix">That's fixable.</span>
+      </h1>
+      <p class="hero-sub">
+        Board-level repair for game consoles, retro gear, handhelds, and laptops.
+        We pick up from you, fix it right, and bring it back.
+        No storefront, just quality repairs delivered to your doorstep.
+      </p>
+      <div class="hero-actions">
+        <a href="#schedule" class="btn-primary">Schedule a pickup</a>
+        <a href="#services" class="btn-ghost">See pricing</a>
+      </div>
+      <div class="hero-chips" aria-label="Devices we repair">
+        <span>PS5</span>
+        <span>Xbox Series X/S</span>
+        <span>Nintendo Switch</span>
+        <span>Steam Deck</span>
+        <span>ROG Ally</span>
+        <span>GameCube</span>
+        <span>Laptops</span>
+        <span>+ more</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how-section" id="how-it-works">
+    <div class="container">
+      <p class="section-eyebrow">The process</p>
+      <h2 class="section-title">Repair without the runaround</h2>
+      <div class="steps-grid">
+        <div class="step fade-up">
+          <div class="step-icon"><i class="ti ti-calendar" aria-hidden="true"></i></div>
+          <h3>Book a pickup</h3>
+          <p>Tell us what's broken and pick a time window. We'll confirm within a few hours with your trip fee based on your ZIP — flat rate, no surprises.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step-icon"><i class="ti ti-tool" aria-hidden="true"></i></div>
+          <h3>We diagnose &amp; fix it</h3>
+          <p>Board-level diagnostics, not just part swaps. We'll tell you exactly what's wrong and what it costs before we touch anything. You approve, we fix.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step-icon"><i class="ti ti-package" aria-hidden="true"></i></div>
+          <h3>It comes back to you</h3>
+          <p>We drop it off at your door, tested and working. No trip to a shop, no waiting weeks. Most jobs turn around in a few days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES WIDGET -->
+  <section class="section services-section" id="services">
+    <div class="container">
+      <p class="section-eyebrow">Pricing</p>
+      <h2 class="section-title">What it costs</h2>
+      <p class="section-sub">Flat rates on common repairs. Board-level work starts with a $40 diagnostic fee, credited toward your total if you proceed.</p>
+      <div class="widget-shell" id="schedule">
+        <!-- WIDGET INLINE -->
+        <div id="ue-portal">
+
+          <div class="ue-tabs" role="tablist">
+            <button class="ue-tab-btn active" role="tab" aria-selected="true" onclick="ueTab('pricing', this)">
+              <i class="ti ti-device-gamepad-2" aria-hidden="true"></i> Pricing
+            </button>
+            <button class="ue-tab-btn" role="tab" aria-selected="false" onclick="ueTab('sched', this)">
+              <i class="ti ti-calendar" aria-hidden="true"></i> Schedule pickup
+            </button>
+            <button class="ue-tab-btn" role="tab" aria-selected="false" onclick="ueTab('contact', this)" id="contact">
+              <i class="ti ti-mail" aria-hidden="true"></i> Contact
+            </button>
+          </div>
+
+          <!-- PRICING -->
+          <div id="ue-pricing" class="ue-panel active" role="tabpanel">
+            <div class="ue-search-row">
+              <input type="text" id="ue-search" placeholder="Search services…" oninput="ueFilter()" aria-label="Search services" />
+              <select id="ue-cat" onchange="ueFilter()" aria-label="Filter by category">
+                <option value="">All categories</option>
+                <option value="playstation">PlayStation</option>
+                <option value="xbox">Xbox</option>
+                <option value="switch">Nintendo Switch</option>
+                <option value="handheld">Handheld PCs</option>
+                <option value="controller">Controllers</option>
+                <option value="laptop">Laptop / Desktop</option>
+                <option value="retro">Retro consoles</option>
+                <option value="retrohandheld">Retro handhelds</option>
+              </select>
+            </div>
+            <div class="ue-pricing-notice">
+              <i class="ti ti-info-circle" aria-hidden="true"></i>
+              Prices shown are for repair only. A flat pickup &amp; delivery fee will be confirmed based on your location when you schedule.
+            </div>
+            <div id="ue-services"></div>
+          </div>
+
+          <!-- SCHEDULE -->
+          <div id="ue-sched" class="ue-panel" role="tabpanel">
+            <div class="ue-zone-info">
+              <strong>Pickup &amp; delivery across Chicagoland.</strong> After you submit, we'll confirm your time window and a flat trip fee based on your ZIP. No storefront — we come to you.
+            </div>
+            <div class="ue-form-grid">
+              <div class="ue-fg">
+                <label for="s-name">Name *</label>
+                <input type="text" id="s-name" placeholder="Your name" autocomplete="name" />
+              </div>
+              <div class="ue-fg">
+                <label for="s-phone">Phone *</label>
+                <input type="tel" id="s-phone" placeholder="(312) 555-0100" autocomplete="tel" />
+              </div>
+              <div class="ue-fg">
+                <label for="s-email">Email *</label>
+                <input type="email" id="s-email" placeholder="you@email.com" autocomplete="email" />
+              </div>
+              <div class="ue-fg">
+                <label for="s-zip">ZIP code *</label>
+                <input type="text" id="s-zip" placeholder="60614" maxlength="5" inputmode="numeric" />
+              </div>
+              <div class="ue-fg full">
+                <label for="s-device">Device &amp; issue *</label>
+                <input type="text" id="s-device" placeholder="e.g. Nintendo Switch Lite — won't turn on" />
+              </div>
+              <div class="ue-fg full">
+                <label for="s-date">Preferred date *</label>
+                <input type="date" id="s-date" />
+              </div>
+              <div class="ue-fg full">
+                <div class="ue-time-label">Preferred time window *</div>
+                <div class="ue-time-slots">
+                  <div class="ue-slot" onclick="ueTime(this)" data-val="Morning (8am–12pm)">Morning<span>8am – 12pm</span></div>
+                  <div class="ue-slot" onclick="ueTime(this)" data-val="Afternoon (12pm–4pm)">Afternoon<span>12pm – 4pm</span></div>
+                  <div class="ue-slot" onclick="ueTime(this)" data-val="Evening (4pm–7pm)">Evening<span>4pm – 7pm</span></div>
+                </div>
+              </div>
+              <div class="ue-fg full">
+                <label for="s-notes">Additional notes</label>
+                <textarea id="s-notes" placeholder="Anything else we should know before we arrive…"></textarea>
+              </div>
+            </div>
+            <button class="ue-submit" id="s-btn" onclick="ueSubmitSchedule()">Request pickup</button>
+            <div class="ue-spinner" id="s-spinner"></div>
+            <div class="ue-success" id="s-success">Got it! We'll reach out within a few hours to confirm your pickup window and trip fee.</div>
+            <div class="ue-error" id="s-error">Something went wrong — please try again or email us directly.</div>
+          </div>
+
+          <!-- CONTACT -->
+          <div id="ue-contact" class="ue-panel" role="tabpanel">
+            <div class="ue-fg" style="margin-bottom:14px">
+              <label for="c-name">Name *</label>
+              <input type="text" id="c-name" placeholder="Your name" autocomplete="name" />
+            </div>
+            <div class="ue-fg" style="margin-bottom:14px">
+              <label for="c-email">Email *</label>
+              <input type="email" id="c-email" placeholder="you@email.com" autocomplete="email" />
+            </div>
+            <div class="ue-fg" style="margin-bottom:14px">
+              <label for="c-phone2">Phone (optional)</label>
+              <input type="tel" id="c-phone2" placeholder="(312) 555-0100" autocomplete="tel" />
+            </div>
+            <div class="ue-fg" style="margin-bottom:14px">
+              <label for="c-subject">Subject</label>
+              <select id="c-subject">
+                <option value="">Select a topic…</option>
+                <option>Repair quote</option>
+                <option>Question about a service</option>
+                <option>Pickup availability</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="ue-fg">
+              <label for="c-msg">Message *</label>
+              <textarea id="c-msg" placeholder="What's on your mind?"></textarea>
+            </div>
+            <button class="ue-submit" id="c-btn" onclick="ueSubmitContact()">Send message</button>
+            <div class="ue-spinner" id="c-spinner"></div>
+            <div class="ue-success" id="c-success">Message sent! We'll get back to you as soon as we can — usually same day.</div>
+            <div class="ue-error" id="c-error">Something went wrong — please try again or email us directly.</div>
+          </div>
+
+        </div><!-- /ue-portal -->
+      </div><!-- /widget-shell -->
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section why-section">
+    <div class="container">
+      <p class="section-eyebrow">Why User Error</p>
+      <h2 class="section-title">Repair you can actually trust</h2>
+      <div class="why-grid">
+        <div class="why-card fade-up">
+          <i class="ti ti-circuit-board" aria-hidden="true"></i>
+          <h3>Board-level work</h3>
+          <p>Most shops replace parts. We diagnose at the component level — which means more problems actually get fixed, and fewer devices get written off unnecessarily.</p>
+        </div>
+        <div class="why-card fade-up">
+          <i class="ti ti-shield-check" aria-hidden="true"></i>
+          <h3>No surprises</h3>
+          <p>You get a clear quote before any repair starts. If something unexpected comes up mid-job, we'll call you first. You never pay for work you didn't approve.</p>
+        </div>
+        <div class="why-card fade-up">
+          <i class="ti ti-home" aria-hidden="true"></i>
+          <h3>We come to you</h3>
+          <p>Pickup and delivery across Chicagoland. No driving to a strip mall, no waiting in line, no leaving your console at a counter for a week hoping for the best.</p>
+        </div>
+        <div class="why-card fade-up">
+          <i class="ti ti-device-gamepad" aria-hidden="true"></i>
+          <h3>Specialty focus</h3>
+          <p>Game consoles, handhelds, and retro gear are the core of what we do — not a side service. We stock common parts and stay current on the hardware that general shops won't touch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo.jpg" alt="User Error Electronic Repair LLC" />
+        <span class="footer-loc"><i class="ti ti-map-pin" aria-hidden="true"></i> Chicago, IL</span>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Pricing</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#schedule">Book pickup</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="footer-year"></span> User Error LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
