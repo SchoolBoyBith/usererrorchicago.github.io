@@ -270,6 +270,19 @@
     </div>
   </footer>
 
+  <!-- CONFIRMATION MODAL -->
+  <div id="ue-modal-overlay" class="ue-modal-overlay">
+    <div class="ue-modal" role="dialog" aria-modal="true" aria-labelledby="ue-modal-title">
+      <button class="ue-modal-close" onclick="ueCloseModal()" aria-label="Close">
+        <i class="ti ti-x" aria-hidden="true"></i>
+      </button>
+      <div class="ue-modal-icon"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+      <h3 id="ue-modal-title" class="ue-modal-title">Pickup request received!</h3>
+      <p class="ue-modal-text">We'll reach out soon to confirm your pickup window and trip fee. Thanks for choosing User Error!</p>
+      <button class="ue-modal-btn" onclick="ueCloseModal()">Got it</button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
