@@ -60,11 +60,13 @@
     { cat:'handheld', group:'Steam Deck', name:'Stick drift — per side', price:'$45' },
     { cat:'handheld', group:'Steam Deck', name:'Stick drift — both', price:'$80' },
     { cat:'handheld', group:'Steam Deck', name:'Battery replacement', price:'$79' },
+    { cat:'handheld', group:'Steam Deck', name:'USB-C charging port replacement', price:'$110' },
     { cat:'handheld', group:'Steam Deck', name:'Board-level repair', price:'From $40 diag', diag:true },
     { cat:'handheld', group:'ROG Ally / Legion Go', name:'Screen replacement', price:'$129' },
     { cat:'handheld', group:'ROG Ally / Legion Go', name:'Stick drift — per side', price:'$50' },
     { cat:'handheld', group:'ROG Ally / Legion Go', name:'Stick drift — both', price:'$90' },
     { cat:'handheld', group:'ROG Ally / Legion Go', name:'Battery replacement', price:'$85' },
+    { cat:'handheld', group:'ROG Ally / Legion Go', name:'USB-C charging port replacement', price:'$120' },
     { cat:'handheld', group:'ROG Ally / Legion Go', name:'Board-level repair', price:'From $40 diag', diag:true },
     { cat:'controller', group:'Controllers', name:'DualSense drift / button repair', price:'$55' },
     { cat:'controller', group:'Controllers', name:'DualSense trigger / haptic repair', price:'$65' },
@@ -209,7 +211,7 @@
     if (btn)     btn.disabled = on;
   }
 
-  function postForm(formId, data, successId, errorId, prefix) {
+  function postForm(formId, data, successId, errorId, prefix, onSuccess) {
     setLoading(prefix, true);
     fetch('https://formspree.io/f/' + formId, {
       method: 'POST',
@@ -224,6 +226,7 @@
       if (res.ok) {
         var btn = document.getElementById(prefix + '-btn');
         if (btn) btn.style.display = 'none';
+        if (typeof onSuccess === 'function') onSuccess();
       } else {
         var btn2 = document.getElementById(prefix + '-btn');
         if (btn2) btn2.disabled = false;
@@ -238,23 +241,43 @@
     });
   }
 
+  /* ── CONFIRMATION MODAL ── */
+  window.ueCloseModal = function() {
+    var overlay = document.getElementById('ue-modal-overlay');
+    if (overlay) overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  function ueOpenModal() {
+    var overlay = document.getElementById('ue-modal-overlay');
+    if (overlay) overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') window.ueCloseModal();
+  });
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.id === 'ue-modal-overlay') window.ueCloseModal();
+  });
+
   window.ueSubmitSchedule = function() {
-    var name   = (document.getElementById('s-name').value   || '').trim();
-    var phone  = (document.getElementById('s-phone').value  || '').trim();
-    var email  = (document.getElementById('s-email').value  || '').trim();
-    var zip    = (document.getElementById('s-zip').value    || '').trim();
-    var device = (document.getElementById('s-device').value || '').trim();
-    var date   = (document.getElementById('s-date').value   || '');
-    var notes  = (document.getElementById('s-notes').value  || '').trim();
-    if (!name || !phone || !email || !zip || !device || !date || !selectedTime) {
+    var name    = (document.getElementById('s-name').value    || '').trim();
+    var phone   = (document.getElementById('s-phone').value   || '').trim();
+    var email   = (document.getElementById('s-email').value   || '').trim();
+    var address = (document.getElementById('s-address').value || '').trim();
+    var device  = (document.getElementById('s-device').value  || '').trim();
+    var date    = (document.getElementById('s-date').value    || '');
+    var notes   = (document.getElementById('s-notes').value   || '').trim();
+    if (!name || !phone || !email || !address || !device || !date || !selectedTime) {
       alert('Please fill in all required fields and select a time window.');
       return;
     }
     postForm(SCHEDULE_FORM_ID, {
-      name: name, phone: phone, email: email, zip: zip,
+      name: name, phone: phone, email: email, pickup_address: address,
       device_and_issue: device, preferred_date: date,
       preferred_time: selectedTime, notes: notes || '(none)'
-    }, 's-success', 's-error', 's');
+    }, 's-success', 's-error', 's', ueOpenModal);
   };
 
   window.ueSubmitContact = function() {
