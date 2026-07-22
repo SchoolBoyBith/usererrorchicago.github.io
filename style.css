@@ -260,6 +260,7 @@ img { display: block; max-width: 100%; }
 /* ── SERVICES WIDGET SHELL ── */
 .services-section { background: var(--bg); }
 .widget-shell {
+  scroll-margin-top: 96px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
