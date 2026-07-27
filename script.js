@@ -12,9 +12,9 @@
      To add a review: copy one line below, paste it in, and edit the text/name/stars.
      stars: number from 1-5. That's it, no HTML needed. ── */
   var TESTIMONIALS = [
-    { quote: 'PASTE REVIEW QUOTE #1 HERE', name: 'CUSTOMER NAME', stars: 5 },
-    { quote: 'PASTE REVIEW QUOTE #2 HERE', name: 'CUSTOMER NAME', stars: 5 },
-    { quote: 'PASTE REVIEW QUOTE #3 HERE', name: 'CUSTOMER NAME', stars: 5 }
+    { quote: 'Brought in my PS5 for a Liquid Metal replacement. Got it within the hour and my console is back to normal. Thank you Grant.', name: 'Sentric', stars: 5 },
+    { quote: 'Grant was amazing to work with and made sure I understood what was happening and when. I gave him a winwing throttle (something not very common) with liquid damage and he was up for the challenge. In just 4 days he opened it up and cleaned it, and it works like it is brand new. He picked it up and dropped it off from my house. 10/10 would recommend.', name: 'Ayden "Shriker" Villalobos', stars: 5 },
+    { quote: 'Absolutely amazing service. Had the backlight go out on my laptop and Grant got it fixed up for me no problem. Service overall was quick, well priced, and excellently communicated every step of the way. Definitely gonna be my future go to.', name: 'Logan Bleeker', stars: 5 }
   ];
 
   function renderTestimonials() {
