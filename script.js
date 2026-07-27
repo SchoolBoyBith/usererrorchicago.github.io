@@ -12,9 +12,9 @@
      To add a review: copy one line below, paste it in, and edit the text/name/stars.
      stars: number from 1-5. That's it, no HTML needed. ── */
   var TESTIMONIALS = [
-    { quote: 'Grant was amazing to work with and made sure I understood what was happening and when. I gave him a winwing throttle (something not very common) with liquid damage and he was up for the challenge. In just 4 days he opened it up and cleaned it, and it works like it is brand new. He picked it up and dropped it off from my house. 10/10 would recommend.', name: 'Ayden “Shriker” Villalobos', stars: 5 },
-    { quote: 'Brought in my PS5 for a Liquid Metal replacement. Got it within the hour and my console is back to normal. Thank you Grant.', name: 'Sentric', stars: 5 },
-    { quote: 'Absolutely amazing service. Had the backlight go out on my laptop and Grant got it fixed up for me no problem. Service overall was quick, well priced, and excellently communicated every step of the way. Definitely gonna be my future go to.', name: 'Logan Bleeker', stars: 5 }
+    { quote: 'PASTE REVIEW QUOTE #1 HERE', name: 'CUSTOMER NAME', stars: 5 },
+    { quote: 'PASTE REVIEW QUOTE #2 HERE', name: 'CUSTOMER NAME', stars: 5 },
+    { quote: 'PASTE REVIEW QUOTE #3 HERE', name: 'CUSTOMER NAME', stars: 5 }
   ];
 
   function renderTestimonials() {
@@ -33,178 +33,378 @@
     }).join('');
   }
 
-  /* ── SERVICE DATA ── */
+  /* ── SERVICE DATA ──
+     brand: playstation | xbox | nintendo | handheldpc | controller | laptop | retro
+     legacy: true for older/discontinued devices, shown in a nested "Legacy" section ── */
   var SERVICES = [
-    { cat:'playstation', group:'PS5', name:'Disc drive replacement', price:'$99' },
-    { cat:'playstation', group:'PS5', name:'HDMI port replacement', price:'$100' },
-    { cat:'playstation', group:'PS5', name:'Cleaning & thermal paste replacement', price:'$65' },
-    { cat:'playstation', group:'PS5', name:'SSD upgrade (drive not included)', price:'$49' },
-    { cat:'playstation', group:'PS5', name:'Power / board-level repair', price:'From $40 diag', diag:true },
-    { cat:'xbox', group:'Xbox Series X', name:'HDMI port replacement', price:'$100' },
-    { cat:'xbox', group:'Xbox Series X', name:'Disc drive replacement', price:'$99' },
-    { cat:'xbox', group:'Xbox Series X', name:'Cleaning & thermal paste replacement', price:'$65' },
-    { cat:'xbox', group:'Xbox Series X', name:'Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'xbox', group:'Xbox Series S', name:'HDMI port replacement', price:'$90' },
-    { cat:'xbox', group:'Xbox Series S', name:'Cleaning & thermal paste replacement', price:'$65' },
-    { cat:'xbox', group:'Xbox Series S', name:'Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'playstation', group:'PS4', name:'HDMI port replacement', price:'$85' },
-    { cat:'playstation', group:'PS4', name:'Disc drive repair / replacement', price:'$75' },
-    { cat:'playstation', group:'PS4', name:'Cleaning & thermal paste replacement', price:'$55' },
-    { cat:'playstation', group:'PS4', name:'USB port replacement', price:'$55' },
-    { cat:'playstation', group:'PS4', name:'Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'xbox', group:'Xbox One', name:'HDMI port replacement', price:'$85' },
-    { cat:'xbox', group:'Xbox One', name:'Disc drive repair / replacement', price:'$70' },
-    { cat:'xbox', group:'Xbox One', name:'Cleaning & thermal paste replacement', price:'$55' },
-    { cat:'xbox', group:'Xbox One', name:'USB port replacement', price:'$50' },
-    { cat:'xbox', group:'Xbox One', name:'Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'switch', group:'Nintendo Switch 2', name:'Screen replacement', price:'$149' },
-    { cat:'switch', group:'Nintendo Switch 2', name:'Joy-Con 2 stick drift — per side', price:'$45' },
-    { cat:'switch', group:'Nintendo Switch 2', name:'Joy-Con 2 stick drift — both', price:'$75' },
-    { cat:'switch', group:'Nintendo Switch 2', name:'Charging port replacement', price:'$75' },
-    { cat:'switch', group:'Nintendo Switch 2', name:'Battery replacement', price:'$65' },
-    { cat:'switch', group:'Nintendo Switch 2', name:'Motherboard / board-level repair', price:'From $40 diag', diag:true },
-    { cat:'switch', group:'Nintendo Switch OLED', name:'Screen replacement', price:'$139' },
-    { cat:'switch', group:'Nintendo Switch OLED', name:'Joy-Con drift — per side', price:'$40' },
-    { cat:'switch', group:'Nintendo Switch OLED', name:'Joy-Con drift — both', price:'$70' },
-    { cat:'switch', group:'Nintendo Switch OLED', name:'Charging port replacement', price:'$65' },
-    { cat:'switch', group:'Nintendo Switch OLED', name:'Battery replacement', price:'$55' },
-    { cat:'switch', group:'Nintendo Switch OLED', name:'Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'switch', group:'Nintendo Switch V1 / V2', name:'Screen replacement', price:'$89' },
-    { cat:'switch', group:'Nintendo Switch V1 / V2', name:'Joy-Con drift — per side', price:'$45' },
-    { cat:'switch', group:'Nintendo Switch V1 / V2', name:'Joy-Con drift — both', price:'$75' },
-    { cat:'switch', group:'Nintendo Switch V1 / V2', name:'Charging port replacement', price:'$55' },
-    { cat:'switch', group:'Nintendo Switch V1 / V2', name:'Battery replacement', price:'$49' },
-    { cat:'switch', group:'Nintendo Switch V1 / V2', name:'Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'switch', group:'Nintendo Switch Lite', name:'Screen replacement', price:'$85' },
-    { cat:'switch', group:'Nintendo Switch Lite', name:'Stick drift — per side', price:'$50' },
-    { cat:'switch', group:'Nintendo Switch Lite', name:'Stick drift — both', price:'$85' },
-    { cat:'switch', group:'Nintendo Switch Lite', name:'Charging port replacement', price:'$50' },
-    { cat:'switch', group:'Nintendo Switch Lite', name:'Battery replacement', price:'$49' },
-    { cat:'switch', group:'Nintendo Switch Lite', name:'OSOD / board-level repair', price:'From $40 diag', diag:true },
-    { cat:'handheld', group:'Steam Deck', name:'Screen replacement', price:'$119' },
-    { cat:'handheld', group:'Steam Deck', name:'Stick drift — per side', price:'$45' },
-    { cat:'handheld', group:'Steam Deck', name:'Stick drift — both', price:'$80' },
-    { cat:'handheld', group:'Steam Deck', name:'Battery replacement', price:'$79' },
-    { cat:'handheld', group:'Steam Deck', name:'USB-C charging port replacement', price:'$110' },
-    { cat:'handheld', group:'Steam Deck', name:'Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'handheld', group:'ROG Ally / Legion Go', name:'Screen replacement', price:'$129' },
-    { cat:'handheld', group:'ROG Ally / Legion Go', name:'Stick drift — per side', price:'$50' },
-    { cat:'handheld', group:'ROG Ally / Legion Go', name:'Stick drift — both', price:'$90' },
-    { cat:'handheld', group:'ROG Ally / Legion Go', name:'Battery replacement', price:'$85' },
-    { cat:'handheld', group:'ROG Ally / Legion Go', name:'USB-C charging port replacement', price:'$120' },
-    { cat:'handheld', group:'ROG Ally / Legion Go', name:'Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'controller', group:'Controllers', name:'DualSense drift / button repair', price:'$55' },
-    { cat:'controller', group:'Controllers', name:'DualSense trigger / haptic repair', price:'$65' },
-    { cat:'controller', group:'Controllers', name:'Xbox Series controller drift', price:'$55' },
-    { cat:'controller', group:'Controllers', name:'Joy-Con 2 drift — per side', price:'$45' },
-    { cat:'controller', group:'Controllers', name:'Joy-Con 2 drift — both', price:'$75' },
-    { cat:'laptop', group:'Laptop / Desktop', name:'Screen replacement', price:'From $89' },
-    { cat:'laptop', group:'Laptop / Desktop', name:'Keyboard replacement', price:'From $75' },
-    { cat:'laptop', group:'Laptop / Desktop', name:'Battery replacement', price:'From $79' },
-    { cat:'laptop', group:'Laptop / Desktop', name:'SSD upgrade / OS reinstall', price:'From $65' },
-    { cat:'laptop', group:'Laptop / Desktop', name:'RAM upgrade', price:'From $45' },
-    { cat:'laptop', group:'Laptop / Desktop', name:'Diagnostics / software repair', price:'$40' },
-    { cat:'laptop', group:'Laptop / Desktop', name:'Board-level / power repair', price:'From $40 diag', diag:true },
-    { cat:'retro', group:'Retro consoles', name:'Cleaning & maintenance', price:'From $55' },
-    { cat:'retro', group:'Retro consoles', name:'Capacitor replacement (recap)', price:'From $65' },
-    { cat:'retro', group:'Retro consoles', name:'HDMI mod (GameCube, N64, etc.)', price:'From $120' },
-    { cat:'retro', group:'Retro consoles', name:'Disc drive repair / laser swap', price:'From $75' },
-    { cat:'retro', group:'Retro consoles', name:'Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'retro', group:'Retro consoles', name:'PS3 — HDMI port replacement', price:'$75' },
-    { cat:'retro', group:'Retro consoles', name:'PS3 — Disc drive repair / replacement', price:'$70' },
-    { cat:'retro', group:'Retro consoles', name:'PS3 — Cleaning & thermal paste replacement', price:'$55' },
-    { cat:'retro', group:'Retro consoles', name:'PS3 — Yellow Light of Death (YLOD) repair', price:'From $40 diag', diag:true },
-    { cat:'retro', group:'Retro consoles', name:'PS3 — Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'retro', group:'Retro consoles', name:'Xbox 360 — HDMI port replacement', price:'$70' },
-    { cat:'retro', group:'Retro consoles', name:'Xbox 360 — Disc drive repair / replacement', price:'$65' },
-    { cat:'retro', group:'Retro consoles', name:'Xbox 360 — Cleaning & thermal paste replacement', price:'$65' },
-    { cat:'retro', group:'Retro consoles', name:'Xbox 360 — Red Ring of Death (RROD) repair', price:'From $40 diag', diag:true },
-    { cat:'retro', group:'Retro consoles', name:'Xbox 360 — Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'retro', group:'Retro consoles', name:'Xbox — Disc drive repair / replacement', price:'$65' },
-    { cat:'retro', group:'Retro consoles', name:'Xbox — Cleaning & maintenance', price:'$60' },
-    { cat:'retro', group:'Retro consoles', name:'Xbox — Clock capacitor replacement', price:'$55' },
-    { cat:'retro', group:'Retro consoles', name:'Xbox — Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Boy / GBC — Screen replacement', price:'From $65' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Boy / GBC — IPS screen upgrade', price:'From $85' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Boy / GBC — Power jack replacement', price:'$55' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Boy / GBC — Cleaning & capacitor check', price:'$55' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Boy / GBC — Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'GBA / GBA SP — Screen replacement', price:'From $65' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'GBA / GBA SP — IPS screen upgrade', price:'From $85' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'GBA / GBA SP — Charging port replacement (SP)', price:'$55' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'GBA / GBA SP — Cleaning & restoration', price:'$55' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'GBA / GBA SP — Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'DS / DS Lite — Screen replacement (top or bottom)', price:'From $65' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'DS / DS Lite — Hinge repair', price:'$60' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'DS / DS Lite — Charging port replacement', price:'$55' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'DS / DS Lite — Button / D-pad repair', price:'$55' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'DS / DS Lite — Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'DSi / DSi XL — Screen replacement', price:'From $70' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'DSi / DSi XL — Charging port replacement', price:'$55' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'DSi / DSi XL — Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'PSP — Screen replacement', price:'From $75' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'PSP — UMD drive repair', price:'$65' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'PSP — Analog stick replacement', price:'$55' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'PSP — Charging port replacement', price:'$55' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'PSP — Battery replacement', price:'$45' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'PSP — Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'PS Vita — Screen replacement', price:'From $75' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'PS Vita — Analog stick replacement', price:'$55 / $90', note:'per side / both' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'PS Vita — Charging port replacement', price:'$60' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'PS Vita — Battery replacement', price:'$60' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'PS Vita — Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Gear — Screen replacement / LCD mod', price:'From $85' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Gear — Capacitor replacement (recap)', price:'$75' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Gear — Power board repair', price:'From $40 diag', diag:true },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Gear — Board-level repair', price:'From $40 diag', diag:true },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Boy Micro — Screen replacement', price:'From $75' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Boy Micro — Charging port replacement', price:'$55' },
-    { cat:'retrohandheld', group:'Retro Handhelds', name:'Game Boy Micro — Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'playstation', group:'PS5', name:'HDMI port replacement', price:'$100' },
+    { brand:'playstation', group:'PS5', name:'Cleaning & thermal paste replacement', price:'$65' },
+    { brand:'playstation', group:'PS5', name:'SSD upgrade (drive not included)', price:'$49' },
+    { brand:'playstation', group:'PS5', name:'Disc drive repair (cleaning, lens, tray/gear issues)', price:'$85' },
+    { brand:'playstation', group:'PS5', name:'Disc drive replacement (original drive required)', price:'$135' },
+    { brand:'playstation', group:'PS5', name:'Power / board-level repair', price:'From $40 diag', diag:true },
+    { brand:'playstation', group:'PS4', name:'HDMI port replacement', price:'$85' },
+    { brand:'playstation', group:'PS4', name:'Cleaning & thermal paste replacement', price:'$55' },
+    { brand:'playstation', group:'PS4', name:'USB port replacement', price:'$55' },
+    { brand:'playstation', group:'PS4', name:'Disc drive repair / replacement', price:'$75' },
+    { brand:'playstation', group:'PS4', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'xbox', group:'Xbox Series X', name:'HDMI port replacement', price:'$100' },
+    { brand:'xbox', group:'Xbox Series X', name:'Cleaning & thermal paste replacement', price:'$65' },
+    { brand:'xbox', group:'Xbox Series X', name:'Disc drive repair (cleaning, lens, tray/gear issues)', price:'$80' },
+    { brand:'xbox', group:'Xbox Series X', name:'Disc drive replacement (original drive required)', price:'$115' },
+    { brand:'xbox', group:'Xbox Series X', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'xbox', group:'Xbox Series S', name:'HDMI port replacement', price:'$90' },
+    { brand:'xbox', group:'Xbox Series S', name:'Cleaning & thermal paste replacement', price:'$65' },
+    { brand:'xbox', group:'Xbox Series S', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'xbox', group:'Xbox One', name:'HDMI port replacement', price:'$85' },
+    { brand:'xbox', group:'Xbox One', name:'Cleaning & thermal paste replacement', price:'$55' },
+    { brand:'xbox', group:'Xbox One', name:'USB port replacement', price:'$50' },
+    { brand:'xbox', group:'Xbox One', name:'Disc drive repair (cleaning, lens, tray/gear issues)', price:'$65' },
+    { brand:'xbox', group:'Xbox One', name:'Disc drive replacement (original drive/PCB required)', price:'$90' },
+    { brand:'xbox', group:'Xbox One', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', group:'Nintendo Switch 2', name:'Screen replacement', price:'$149' },
+    { brand:'nintendo', group:'Nintendo Switch 2', name:'Charging port replacement', price:'$75' },
+    { brand:'nintendo', group:'Nintendo Switch 2', name:'Battery replacement', price:'$65' },
+    { brand:'nintendo', group:'Nintendo Switch 2', name:'Joy-Con 2 stick drift — per side', price:'$45' },
+    { brand:'nintendo', group:'Nintendo Switch 2', name:'Joy-Con 2 stick drift — both', price:'$75' },
+    { brand:'nintendo', group:'Nintendo Switch 2', name:'Motherboard / board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', group:'Nintendo Switch OLED', name:'Screen replacement', price:'$139' },
+    { brand:'nintendo', group:'Nintendo Switch OLED', name:'Charging port replacement', price:'$65' },
+    { brand:'nintendo', group:'Nintendo Switch OLED', name:'Battery replacement', price:'$55' },
+    { brand:'nintendo', group:'Nintendo Switch OLED', name:'Joy-Con drift — per side', price:'$40' },
+    { brand:'nintendo', group:'Nintendo Switch OLED', name:'Joy-Con drift — both', price:'$70' },
+    { brand:'nintendo', group:'Nintendo Switch OLED', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', group:'Nintendo Switch V1 / V2', name:'Screen replacement', price:'$89' },
+    { brand:'nintendo', group:'Nintendo Switch V1 / V2', name:'Charging port replacement', price:'$55' },
+    { brand:'nintendo', group:'Nintendo Switch V1 / V2', name:'Battery replacement', price:'$49' },
+    { brand:'nintendo', group:'Nintendo Switch V1 / V2', name:'Joy-Con drift — per side', price:'$45' },
+    { brand:'nintendo', group:'Nintendo Switch V1 / V2', name:'Joy-Con drift — both', price:'$75' },
+    { brand:'nintendo', group:'Nintendo Switch V1 / V2', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', group:'Nintendo Switch Lite', name:'Screen replacement', price:'$85' },
+    { brand:'nintendo', group:'Nintendo Switch Lite', name:'Charging port replacement', price:'$50' },
+    { brand:'nintendo', group:'Nintendo Switch Lite', name:'Battery replacement', price:'$49' },
+    { brand:'nintendo', group:'Nintendo Switch Lite', name:'Stick drift — per side', price:'$50' },
+    { brand:'nintendo', group:'Nintendo Switch Lite', name:'Stick drift — both', price:'$85' },
+    { brand:'nintendo', group:'Nintendo Switch Lite', name:'OSOD / board-level repair', price:'From $40 diag', diag:true },
+    { brand:'handheldpc', group:'Steam Deck', name:'Screen replacement', price:'$119' },
+    { brand:'handheldpc', group:'Steam Deck', name:'USB-C charging port replacement', price:'$110' },
+    { brand:'handheldpc', group:'Steam Deck', name:'Battery replacement', price:'$79' },
+    { brand:'handheldpc', group:'Steam Deck', name:'Stick drift — per side', price:'$45' },
+    { brand:'handheldpc', group:'Steam Deck', name:'Stick drift — both', price:'$80' },
+    { brand:'handheldpc', group:'Steam Deck', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'handheldpc', group:'ASUS ROG Ally / Ally X', name:'Screen replacement', price:'$129' },
+    { brand:'handheldpc', group:'ASUS ROG Ally / Ally X', name:'USB-C charging port replacement', price:'$120' },
+    { brand:'handheldpc', group:'ASUS ROG Ally / Ally X', name:'Battery replacement', price:'$85' },
+    { brand:'handheldpc', group:'ASUS ROG Ally / Ally X', name:'Stick drift — per side', price:'$50' },
+    { brand:'handheldpc', group:'ASUS ROG Ally / Ally X', name:'Stick drift — both', price:'$90' },
+    { brand:'handheldpc', group:'ASUS ROG Ally / Ally X', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'handheldpc', group:'Lenovo Legion Go / Go S', name:'Screen replacement', price:'$129' },
+    { brand:'handheldpc', group:'Lenovo Legion Go / Go S', name:'USB-C charging port replacement', price:'$120' },
+    { brand:'handheldpc', group:'Lenovo Legion Go / Go S', name:'Battery replacement', price:'$85' },
+    { brand:'handheldpc', group:'Lenovo Legion Go / Go S', name:'Stick drift — per side', price:'$50' },
+    { brand:'handheldpc', group:'Lenovo Legion Go / Go S', name:'Stick drift — both', price:'$90' },
+    { brand:'handheldpc', group:'Lenovo Legion Go / Go S', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'handheldpc', group:'MSI Claw / Claw 8 AI+', name:'Screen replacement', price:'$129' },
+    { brand:'handheldpc', group:'MSI Claw / Claw 8 AI+', name:'USB-C charging port replacement', price:'$120' },
+    { brand:'handheldpc', group:'MSI Claw / Claw 8 AI+', name:'Battery replacement', price:'$85' },
+    { brand:'handheldpc', group:'MSI Claw / Claw 8 AI+', name:'Stick drift — per side', price:'$50' },
+    { brand:'handheldpc', group:'MSI Claw / Claw 8 AI+', name:'Stick drift — both', price:'$90' },
+    { brand:'handheldpc', group:'MSI Claw / Claw 8 AI+', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'handheldpc', group:'Other Handheld PCs (GPD, AYANEO, etc.)', name:'Screen replacement', price:'From $99' },
+    { brand:'handheldpc', group:'Other Handheld PCs (GPD, AYANEO, etc.)', name:'Charging port replacement', price:'From $95' },
+    { brand:'handheldpc', group:'Other Handheld PCs (GPD, AYANEO, etc.)', name:'Battery replacement', price:'From $75' },
+    { brand:'handheldpc', group:'Other Handheld PCs (GPD, AYANEO, etc.)', name:'Stick drift — per side', price:'From $50' },
+    { brand:'handheldpc', group:'Other Handheld PCs (GPD, AYANEO, etc.)', name:'Stick drift — both', price:'From $90' },
+    { brand:'handheldpc', group:'Other Handheld PCs (GPD, AYANEO, etc.)', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'controller', group:'PlayStation Controllers', name:'DualSense drift / button repair', price:'$55' },
+    { brand:'controller', group:'PlayStation Controllers', name:'DualSense trigger / haptic repair', price:'$65' },
+    { brand:'controller', group:'PlayStation Controllers', name:'DualSense charging port replacement', price:'$45' },
+    { brand:'controller', group:'Xbox Controllers', name:'Xbox Series controller drift', price:'$55' },
+    { brand:'controller', group:'Xbox Controllers', name:'Xbox Series controller charging port replacement', price:'$45' },
+    { brand:'controller', group:'Nintendo Controllers', name:'Joy-Con 2 drift — per side', price:'$45' },
+    { brand:'controller', group:'Nintendo Controllers', name:'Joy-Con 2 drift — both', price:'$75' },
+    { brand:'controller', group:'Nintendo Controllers', name:'Joy-Con (original) drift — per side', price:'$40' },
+    { brand:'controller', group:'Nintendo Controllers', name:'Joy-Con (original) drift — both', price:'$70' },
+    { brand:'laptop', group:'Laptop / Desktop', name:'Screen replacement', price:'From $89' },
+    { brand:'laptop', group:'Laptop / Desktop', name:'Keyboard replacement', price:'From $75' },
+    { brand:'laptop', group:'Laptop / Desktop', name:'Battery replacement', price:'From $79' },
+    { brand:'laptop', group:'Laptop / Desktop', name:'SSD upgrade / OS reinstall', price:'From $65' },
+    { brand:'laptop', group:'Laptop / Desktop', name:'RAM upgrade', price:'From $45' },
+    { brand:'laptop', group:'Laptop / Desktop', name:'Diagnostics / software repair', price:'$40' },
+    { brand:'laptop', group:'Laptop / Desktop', name:'Board-level / power repair', price:'From $40 diag', diag:true },
+    { brand:'sega', group:'Master System', name:'Cleaning & maintenance', price:'$50' },
+    { brand:'sega', group:'Master System', name:'Controller port repair', price:'$50' },
+    { brand:'sega', group:'Master System', name:'AV / power jack repair', price:'$50' },
+    { brand:'sega', group:'Master System', name:'Capacitor replacement (recap)', price:'$65' },
+    { brand:'sega', group:'Master System', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'sega', group:'Genesis / Mega Drive', name:'Cleaning & maintenance', price:'$50' },
+    { brand:'sega', group:'Genesis / Mega Drive', name:'Cartridge slot repair', price:'$50' },
+    { brand:'sega', group:'Genesis / Mega Drive', name:'Controller port repair', price:'$50' },
+    { brand:'sega', group:'Genesis / Mega Drive', name:'AV / power jack repair', price:'$50' },
+    { brand:'sega', group:'Genesis / Mega Drive', name:'Capacitor replacement (recap)', price:'$65' },
+    { brand:'sega', group:'Genesis / Mega Drive', name:'HDMI mod (digital AV upgrade)', price:'From $150' },
+    { brand:'sega', group:'Genesis / Mega Drive', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'sega', group:'Sega CD', name:'Disc drive repair / laser lens replacement', price:'$70' },
+    { brand:'sega', group:'Sega CD', name:'Cleaning & maintenance', price:'$55' },
+    { brand:'sega', group:'Sega CD', name:'Capacitor replacement (recap)', price:'$70' },
+    { brand:'sega', group:'Sega CD', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'sega', group:'Saturn', name:'Disc drive repair / laser lens replacement', price:'$75' },
+    { brand:'sega', group:'Saturn', name:'Cleaning & maintenance', price:'$55' },
+    { brand:'sega', group:'Saturn', name:'Controller port repair', price:'$50' },
+    { brand:'sega', group:'Saturn', name:'Capacitor replacement (recap)', price:'$70' },
+    { brand:'sega', group:'Saturn', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'sega', group:'Dreamcast', name:'GD-ROM drive repair (spindle / belt)', price:'$75' },
+    { brand:'sega', group:'Dreamcast', name:'Cleaning & maintenance', price:'$55' },
+    { brand:'sega', group:'Dreamcast', name:'Controller / VMU port repair', price:'$50' },
+    { brand:'sega', group:'Dreamcast', name:'Capacitor replacement (recap)', price:'$70' },
+    { brand:'sega', group:'Dreamcast', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'sega', group:'Game Gear', name:'Screen replacement / LCD mod', price:'From $85' },
+    { brand:'sega', group:'Game Gear', name:'Capacitor replacement (recap)', price:'$75' },
+    { brand:'sega', group:'Game Gear', name:'Power board repair', price:'From $40 diag', diag:true },
+    { brand:'sega', group:'Game Gear', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'atari', group:'Atari 2600 / 7800', name:'Cleaning & maintenance', price:'$50' },
+    { brand:'atari', group:'Atari 2600 / 7800', name:'Controller port repair', price:'$45' },
+    { brand:'atari', group:'Atari 2600 / 7800', name:'AV / power jack repair', price:'$50' },
+    { brand:'atari', group:'Atari 2600 / 7800', name:'Capacitor replacement (recap)', price:'$60' },
+    { brand:'atari', group:'Atari 2600 / 7800', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'playstation', legacy:true, group:'PS1 (PSOne)', name:'Disc drive repair / laser lens replacement', price:'$65' },
+    { brand:'playstation', legacy:true, group:'PS1 (PSOne)', name:'Cleaning & maintenance', price:'$55' },
+    { brand:'playstation', legacy:true, group:'PS1 (PSOne)', name:'Controller / AV port repair', price:'$50' },
+    { brand:'playstation', legacy:true, group:'PS1 (PSOne)', name:'Capacitor replacement (recap)', price:'$65' },
+    { brand:'playstation', legacy:true, group:'PS1 (PSOne)', name:'HDMI mod (digital AV upgrade)', price:'From $150' },
+    { brand:'playstation', legacy:true, group:'PS1 (PSOne)', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'playstation', legacy:true, group:'PS2', name:'Disc drive repair / laser lens replacement', price:'$70' },
+    { brand:'playstation', legacy:true, group:'PS2', name:'Cleaning & maintenance', price:'$55' },
+    { brand:'playstation', legacy:true, group:'PS2', name:'AV / power port repair', price:'$55' },
+    { brand:'playstation', legacy:true, group:'PS2', name:'Capacitor replacement (recap)', price:'$70' },
+    { brand:'playstation', legacy:true, group:'PS2', name:'HDMI mod (digital AV upgrade)', price:'From $150' },
+    { brand:'playstation', legacy:true, group:'PS2', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'playstation', legacy:true, group:'PS3', name:'HDMI port replacement', price:'$75' },
+    { brand:'playstation', legacy:true, group:'PS3', name:'Cleaning & thermal paste replacement', price:'$55' },
+    { brand:'playstation', legacy:true, group:'PS3', name:'Capacitor replacement (recap)', price:'$65' },
+    { brand:'playstation', legacy:true, group:'PS3', name:'Disc drive repair / replacement', price:'$70' },
+    { brand:'playstation', legacy:true, group:'PS3', name:'Yellow Light of Death (YLOD) repair', price:'From $40 diag', diag:true },
+    { brand:'playstation', legacy:true, group:'PS3', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'playstation', legacy:true, group:'PSP', name:'Screen replacement', price:'From $75' },
+    { brand:'playstation', legacy:true, group:'PSP', name:'Charging port replacement', price:'$55' },
+    { brand:'playstation', legacy:true, group:'PSP', name:'Cleaning & maintenance', price:'$50' },
+    { brand:'playstation', legacy:true, group:'PSP', name:'Battery replacement', price:'$45' },
+    { brand:'playstation', legacy:true, group:'PSP', name:'Analog stick replacement', price:'$55' },
+    { brand:'playstation', legacy:true, group:'PSP', name:'UMD drive repair', price:'$65' },
+    { brand:'playstation', legacy:true, group:'PSP', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'playstation', legacy:true, group:'PS Vita', name:'Screen replacement', price:'From $75' },
+    { brand:'playstation', legacy:true, group:'PS Vita', name:'Charging port replacement', price:'$60' },
+    { brand:'playstation', legacy:true, group:'PS Vita', name:'Cleaning & maintenance', price:'$50' },
+    { brand:'playstation', legacy:true, group:'PS Vita', name:'Battery replacement', price:'$60' },
+    { brand:'playstation', legacy:true, group:'PS Vita', name:'Analog stick replacement', price:'$55 / $90', note:'per side / both' },
+    { brand:'playstation', legacy:true, group:'PS Vita', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'xbox', legacy:true, group:'Xbox 360', name:'HDMI port replacement', price:'$70' },
+    { brand:'xbox', legacy:true, group:'Xbox 360', name:'Cleaning & thermal paste replacement', price:'$65' },
+    { brand:'xbox', legacy:true, group:'Xbox 360', name:'Capacitor replacement (recap)', price:'$65' },
+    { brand:'xbox', legacy:true, group:'Xbox 360', name:'Disc drive repair / replacement', price:'$65' },
+    { brand:'xbox', legacy:true, group:'Xbox 360', name:'Red Ring of Death (RROD) repair', price:'From $40 diag', diag:true },
+    { brand:'xbox', legacy:true, group:'Xbox 360', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'xbox', legacy:true, group:'Xbox (Original)', name:'Cleaning & maintenance', price:'$60' },
+    { brand:'xbox', legacy:true, group:'Xbox (Original)', name:'Clock capacitor replacement', price:'$55' },
+    { brand:'xbox', legacy:true, group:'Xbox (Original)', name:'HDMI mod (digital AV upgrade)', price:'From $150' },
+    { brand:'xbox', legacy:true, group:'Xbox (Original)', name:'Disc drive repair / replacement', price:'$65' },
+    { brand:'xbox', legacy:true, group:'Xbox (Original)', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'NES', name:'72-pin connector cleaning / replacement', price:'$45' },
+    { brand:'nintendo', legacy:true, group:'NES', name:'Controller port repair', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'NES', name:'AV / power jack repair', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'NES', name:'Capacitor replacement (recap)', price:'$65' },
+    { brand:'nintendo', legacy:true, group:'NES', name:'HDMI mod (digital AV upgrade)', price:'From $150' },
+    { brand:'nintendo', legacy:true, group:'NES', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'SNES', name:'Cleaning & maintenance', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'SNES', name:'Cartridge slot repair', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'SNES', name:'Controller port repair', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'SNES', name:'AV / power jack repair', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'SNES', name:'Capacitor replacement (recap)', price:'$65' },
+    { brand:'nintendo', legacy:true, group:'SNES', name:'HDMI mod (digital AV upgrade)', price:'From $150' },
+    { brand:'nintendo', legacy:true, group:'SNES', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'N64', name:'Cleaning & maintenance', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'N64', name:'Cartridge slot repair', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'N64', name:'Controller port repair', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'N64', name:'AV / power jack repair', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'N64', name:'Capacitor replacement (recap)', price:'$65' },
+    { brand:'nintendo', legacy:true, group:'N64', name:'HDMI mod (digital AV upgrade)', price:'From $150' },
+    { brand:'nintendo', legacy:true, group:'N64', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'GameCube', name:'Controller port repair', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'GameCube', name:'AV / power jack repair', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'GameCube', name:'Cleaning & maintenance', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'GameCube', name:'Capacitor replacement (recap)', price:'$70' },
+    { brand:'nintendo', legacy:true, group:'GameCube', name:'HDMI mod (GCVideo digital AV upgrade)', price:'From $180' },
+    { brand:'nintendo', legacy:true, group:'GameCube', name:'Disc drive belt replacement', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'GameCube', name:'Disc drive lens cleaning / calibration', price:'$60' },
+    { brand:'nintendo', legacy:true, group:'GameCube', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'Wii', name:'AV / power jack repair', price:'$50' },
+    { brand:'nintendo', legacy:true, group:'Wii', name:'Cleaning & maintenance', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'Wii', name:'Capacitor replacement (recap)', price:'$70' },
+    { brand:'nintendo', legacy:true, group:'Wii', name:'HDMI mod (digital AV upgrade)', price:'From $150' },
+    { brand:'nintendo', legacy:true, group:'Wii', name:'Disc drive repair / laser cleaning', price:'$60' },
+    { brand:'nintendo', legacy:true, group:'Wii', name:'Disc drive replacement', price:'$70' },
+    { brand:'nintendo', legacy:true, group:'Wii', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'Wii U', name:'Console — HDMI port replacement', price:'$75' },
+    { brand:'nintendo', legacy:true, group:'Wii U', name:'Console — Cleaning & thermal paste replacement', price:'$60' },
+    { brand:'nintendo', legacy:true, group:'Wii U', name:'Console — Disc drive repair', price:'$65' },
+    { brand:'nintendo', legacy:true, group:'Wii U', name:'Console — Disc drive replacement', price:'$85' },
+    { brand:'nintendo', legacy:true, group:'Wii U', name:'Console — Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'Wii U', name:'GamePad — Screen replacement', price:'From $85' },
+    { brand:'nintendo', legacy:true, group:'Wii U', name:'GamePad — Charging port replacement', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'Wii U', name:'GamePad — Battery replacement', price:'$65' },
+    { brand:'nintendo', legacy:true, group:'Wii U', name:'GamePad — Button / joystick module repair', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'Wii U', name:'GamePad — Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'Game Boy / GBC', name:'Screen replacement', price:'From $65' },
+    { brand:'nintendo', legacy:true, group:'Game Boy / GBC', name:'IPS screen upgrade', price:'From $85' },
+    { brand:'nintendo', legacy:true, group:'Game Boy / GBC', name:'Power jack replacement', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'Game Boy / GBC', name:'Cleaning & capacitor check', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'Game Boy / GBC', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'GBA / GBA SP', name:'Screen replacement', price:'From $65' },
+    { brand:'nintendo', legacy:true, group:'GBA / GBA SP', name:'IPS screen upgrade', price:'From $85' },
+    { brand:'nintendo', legacy:true, group:'GBA / GBA SP', name:'Charging port replacement (SP)', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'GBA / GBA SP', name:'Cleaning & restoration', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'GBA / GBA SP', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'DS / DS Lite', name:'Screen replacement (top or bottom)', price:'From $65' },
+    { brand:'nintendo', legacy:true, group:'DS / DS Lite', name:'Charging port replacement', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'DS / DS Lite', name:'Cleaning & maintenance', price:'$45' },
+    { brand:'nintendo', legacy:true, group:'DS / DS Lite', name:'Hinge repair', price:'$60' },
+    { brand:'nintendo', legacy:true, group:'DS / DS Lite', name:'Button / D-pad repair', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'DS / DS Lite', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'DSi / DSi XL', name:'Screen replacement', price:'From $70' },
+    { brand:'nintendo', legacy:true, group:'DSi / DSi XL', name:'Charging port replacement', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'DSi / DSi XL', name:'Cleaning & maintenance', price:'$45' },
+    { brand:'nintendo', legacy:true, group:'DSi / DSi XL', name:'Board-level repair', price:'From $40 diag', diag:true },
+    { brand:'nintendo', legacy:true, group:'Game Boy Micro', name:'Screen replacement', price:'From $75' },
+    { brand:'nintendo', legacy:true, group:'Game Boy Micro', name:'Charging port replacement', price:'$55' },
+    { brand:'nintendo', legacy:true, group:'Game Boy Micro', name:'Cleaning & maintenance', price:'$45' },
+    { brand:'nintendo', legacy:true, group:'Game Boy Micro', name:'Board-level repair', price:'From $40 diag', diag:true },
   ];
 
+  var BRAND_ORDER  = ['playstation','xbox','nintendo','handheldpc','controller','laptop','sega','atari'];
+  var BRAND_LABELS = {
+    playstation: 'PlayStation', xbox: 'Xbox', nintendo: 'Nintendo',
+    handheldpc: 'Handheld PCs', controller: 'Controllers',
+    laptop: 'Laptop / Desktop', sega: 'Sega', atari: 'Atari'
+  };
+
   /* ── RENDER SERVICES ── */
+  var openBrands = {};
+  var openLegacy = {};
+  var openGroups = {};
+  var lastRenderedList = null;
+
+  function renderDeviceGroup(deviceName, items) {
+    var isOpen = !!openGroups[deviceName];
+    var safeD = deviceName.replace(/'/g, "\\'");
+    var html = '<div class="ue-group' + (isOpen ? ' open' : '') + '">'
+      + '<button type="button" class="ue-group-header" aria-expanded="' + isOpen + '" onclick="ueToggleGroup(\'' + safeD + '\')">'
+      + '<span class="ue-group-label">' + deviceName + '</span>'
+      + '<span class="ue-group-count">' + items.length + (items.length === 1 ? ' service' : ' services') + '</span>'
+      + '<i class="ti ti-chevron-down ue-group-chevron" aria-hidden="true"></i>'
+      + '</button>'
+      + '<div class="ue-group-rows">';
+    items.forEach(function(s) {
+      html += '<div class="ue-row">'
+        + '<div class="ue-svc-name">' + s.name
+        + (s.diag ? '<span class="ue-badge">diag req.</span>' : '')
+        + '</div>'
+        + '<div class="ue-svc-price">' + s.price + '</div>'
+        + '</div>';
+    });
+    html += '</div></div>';
+    return html;
+  }
+
   function renderServices(list) {
+    lastRenderedList = list;
     var el = document.getElementById('ue-services');
     if (!el) return;
     if (!list.length) {
       el.innerHTML = '<div class="ue-no-results">No services match your search.</div>';
       return;
     }
-    var groups = {}, order = [];
-    list.forEach(function(s) {
-      if (!groups[s.group]) { groups[s.group] = []; order.push(s.group); }
-      groups[s.group].push(s);
-    });
     var hasDiag = list.some(function(s) { return s.diag; });
     var html = hasDiag
       ? '<div class="ue-diag-note"><strong>$40 diagnostic fee</strong> applies to all board-level and motherboard repairs — credited toward the total if you proceed.</div>'
       : '';
-    var seen = {};
-    order.forEach(function(g) {
-      if (seen[g]) return; seen[g] = true;
-      html += '<div class="ue-group"><div class="ue-group-label">' + g + '</div>';
-      groups[g].forEach(function(s) {
-        html += '<div class="ue-row">'
-          + '<div class="ue-svc-name">' + s.name
-          + (s.diag ? '<span class="ue-badge">diag req.</span>' : '')
-          + '</div>'
-          + '<div class="ue-svc-price">' + s.price + '</div>'
-          + '</div>';
-      });
-      html += '</div>';
+
+    var byBrand = {};
+    list.forEach(function(s) {
+      if (!byBrand[s.brand]) byBrand[s.brand] = { current: {}, currentOrder: [], legacy: {}, legacyOrder: [] };
+      var bucket = s.legacy ? byBrand[s.brand].legacy : byBrand[s.brand].current;
+      var order  = s.legacy ? byBrand[s.brand].legacyOrder : byBrand[s.brand].currentOrder;
+      if (!bucket[s.group]) { bucket[s.group] = []; order.push(s.group); }
+      bucket[s.group].push(s);
     });
+
+    BRAND_ORDER.forEach(function(brandId) {
+      var b = byBrand[brandId];
+      if (!b) return;
+      var totalCount = list.filter(function(s) { return s.brand === brandId; }).length;
+      var isBrandOpen = !!openBrands[brandId];
+      html += '<div class="ue-brand' + (isBrandOpen ? ' open' : '') + '">'
+        + '<button type="button" class="ue-brand-header" aria-expanded="' + isBrandOpen + '" onclick="ueToggleBrand(\'' + brandId + '\')">'
+        + '<span class="ue-brand-label">' + BRAND_LABELS[brandId] + '</span>'
+        + '<span class="ue-brand-count">' + totalCount + (totalCount === 1 ? ' service' : ' services') + '</span>'
+        + '<i class="ti ti-chevron-down ue-brand-chevron" aria-hidden="true"></i>'
+        + '</button>'
+        + '<div class="ue-brand-rows">';
+      b.currentOrder.forEach(function(deviceName) {
+        html += renderDeviceGroup(deviceName, b.current[deviceName]);
+      });
+      if (b.legacyOrder.length) {
+        var legacyCount = b.legacyOrder.reduce(function(sum, d) { return sum + b.legacy[d].length; }, 0);
+        var isLegacyOpen = !!openLegacy[brandId];
+        html += '<div class="ue-legacy' + (isLegacyOpen ? ' open' : '') + '">'
+          + '<button type="button" class="ue-legacy-header" aria-expanded="' + isLegacyOpen + '" onclick="ueToggleLegacy(\'' + brandId + '\')">'
+          + '<span class="ue-legacy-label">Legacy / Older Devices</span>'
+          + '<span class="ue-legacy-count">' + legacyCount + (legacyCount === 1 ? ' service' : ' services') + '</span>'
+          + '<i class="ti ti-chevron-down ue-legacy-chevron" aria-hidden="true"></i>'
+          + '</button>'
+          + '<div class="ue-legacy-rows">';
+        b.legacyOrder.forEach(function(deviceName) {
+          html += renderDeviceGroup(deviceName, b.legacy[deviceName]);
+        });
+        html += '</div></div>';
+      }
+      html += '</div></div>';
+    });
+
     el.innerHTML = html;
   }
 
+  window.ueToggleBrand = function(brandId) {
+    openBrands[brandId] = !openBrands[brandId];
+    renderServices(lastRenderedList || SERVICES);
+  };
+
+  window.ueToggleLegacy = function(brandId) {
+    openLegacy[brandId] = !openLegacy[brandId];
+    renderServices(lastRenderedList || SERVICES);
+  };
+
+  window.ueToggleGroup = function(deviceName) {
+    openGroups[deviceName] = !openGroups[deviceName];
+    renderServices(lastRenderedList || SERVICES);
+  };
+
   /* ── FILTER ── */
   window.ueFilter = function() {
-    var q   = (document.getElementById('ue-search').value || '').toLowerCase();
-    var cat = document.getElementById('ue-cat').value;
-    renderServices(SERVICES.filter(function(s) {
-      return (!cat || s.cat === cat)
-          && (!q   || s.name.toLowerCase().indexOf(q) !== -1
-                   || s.group.toLowerCase().indexOf(q) !== -1);
-    }));
+    var q     = (document.getElementById('ue-search').value || '').toLowerCase();
+    var brand = document.getElementById('ue-cat').value;
+    var filtered = SERVICES.filter(function(s) {
+      return (!brand || s.brand === brand)
+          && (!q     || s.name.toLowerCase().indexOf(q) !== -1
+                     || s.group.toLowerCase().indexOf(q) !== -1);
+    });
+    if (q || brand) {
+      filtered.forEach(function(s) {
+        openBrands[s.brand] = true;
+        if (s.legacy) openLegacy[s.brand] = true;
+        openGroups[s.group] = true;
+      });
+    }
+    renderServices(filtered);
   };
 
   /* ── TABS ── */
